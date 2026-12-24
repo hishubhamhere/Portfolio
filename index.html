@@ -34,7 +34,7 @@ h1 b,h2,h3,.traits,.foot p,.about p,.desk p,.hello p{text-box:trim-both cap alph
 .hero{position:relative;min-height:max(100svh,600px);overflow:hidden;isolation:isolate;background:var(--navy);display:flex;flex-direction:column;justify-content:flex-end;gap:var(--g);padding:100px var(--pad) var(--head) 21.9vw}
 /* every reel, tilted and dimmed; tiles grow with the taller side so the wall always fills the screen */
 .bg{position:absolute;inset:0;z-index:-2;overflow:hidden;background:var(--navy)}
-.wall{--t:max(12.2vw,19vh);position:absolute;left:50%;top:50%;display:flex;gap:calc(var(--t)*.09);transform:translate(-50%,-50%) rotate(-11deg)}.wall div{--set:calc(var(--t)*9.3389);height:var(--set);display:grid;align-content:start;gap:calc(var(--t)*.09);animation:drift 150s linear infinite;animation-delay:calc(var(--c)*-31s);will-change:transform}.wall div:nth-child(even){animation-direction:reverse}.wall.rest div{animation-play-state:paused}
+.wall{--t:max(12.2vw,19vh);position:absolute;left:50%;top:50%;display:flex;gap:calc(var(--t)*.09);transform:translate(-50%,-50%) rotate(-11deg)}.wall div{--set:calc(var(--t)*9.3389);height:var(--set);display:grid;align-content:start;gap:calc(var(--t)*.09);animation:drift 75s linear infinite;animation-delay:calc(var(--c)*-15.5s);will-change:transform}.wall div:nth-child(even){animation-direction:reverse}.wall.rest div{animation-play-state:paused}
 /* each column holds its five reels twice, so moving by one set loops without a jump */
 @keyframes drift{to{transform:translateY(calc(var(--set)*-1))}}
 .wall img{width:var(--t);max-width:none;height:auto;aspect-ratio:9/16;border-radius:calc(var(--t)*.065)}
@@ -51,7 +51,7 @@ nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}nav
 
 /* folders */
 .work{padding:var(--sec) var(--pad) 0}
-.folders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--head) var(--g);margin-top:var(--head)}
+.folders{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--head);margin-top:var(--head)}
 .folder{margin-top:9%;position:relative;aspect-ratio:1/.74;container-type:inline-size;perspective:1400px;width:100%}
 .folder .back{position:absolute;inset:0;border-radius:4cqw;background:var(--h) center/cover;box-shadow:0 40px 60px -30px #000b}
 .folder .back::before{content:"";position:absolute;left:0;bottom:calc(100% - 4.2cqw);width:42%;height:11cqw;background:var(--h) 20% 30%/260% auto;border-radius:3.4cqw 3.4cqw 0 0;clip-path:polygon(0 0,82% 0,100% 62%,100% 100%,0 100%)}

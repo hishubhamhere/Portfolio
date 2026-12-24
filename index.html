@@ -187,7 +187,7 @@ const B=[
  ['AI videos','AI-generated reels',[yt(5),ig('DcORAI8pA8G','AI reel',4/3),up(REELS[10]),ig('Df7PUfGOF1z','AI reel',1276/718),ig('Deb5HawMrIK','AI reel'),ig('DaVTPgZThOI','AI reel')]],
  ['Brand reels','Promos, product reels and creator edits',[...[1,9,0,2,8].map(i=>up(REELS[i])),yt(4),...[11,4,5,3].map(i=>up(REELS[i]))]],
  ['Long form','YouTube videos and a sales video',[yt(3),wide('Sales video (VSL)','vsl-d3'),yv(['xq9Am37vegg','How To Speak SO Clearly, You Never Need Preparation',1]),yt(0),yt(6)],1]];
-const cap=s=>`<span class="s">${s[0]}</span>${s.slice(1)}`;
+const cap=s=>s.replace(/^(AI|.)/,'<span class="s">$1</span>');
 const box=$('.folders');
 box.innerHTML=B.map(([n,d,l,w],b)=>{const c=w?[0,1,3,2].map(i=>l[i]):l.slice(0,5),m=(c.length-1)/2;return `<button class="folder ${w?'wide':''}" style="--h:var(--heat${b+1})" aria-expanded="false" aria-label="${n}: ${d}"><span class="back"></span>${c.map((x,k)=>`<img src="${x.img}" alt="" style="--k:${k-m}">`).join('')}<span class="front"><span class="t">${cap(n)}</span><small><span>${d}</span><b>Open</b></small></span></button>`}).join('');
 const F2=$$('.folder');let now=-1;

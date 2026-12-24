@@ -56,12 +56,13 @@ nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}nav
 .folder .back{position:absolute;inset:0;border-radius:4cqw;background:var(--h) center/cover;box-shadow:0 40px 60px -30px #000b}
 .folder .back::before{content:"";position:absolute;left:0;bottom:calc(100% - 4.2cqw);width:42%;height:11cqw;background:var(--h) 20% 30%/260% auto;border-radius:3.4cqw 3.4cqw 0 0;clip-path:polygon(0 0,82% 0,100% 62%,100% 100%,0 100%)}
 .folder img{position:absolute;left:50%;top:-9cqw;width:27cqw;height:48cqw;margin-left:-13.5cqw;border-radius:2cqw;box-shadow:0 1cqw 3cqw -1cqw #000c;transform:translate(calc(var(--k)*17.2cqw),calc(var(--k)*var(--k)*1.1cqw)) rotate(calc(var(--k)*4.2deg));transition:transform .5s cubic-bezier(.2,.9,.25,1.15)}
-.folder.wide img{object-position:var(--f,50%) 50%}.folder.wide img:nth-of-type(1){--f:55%}.folder.wide img:nth-of-type(2){--f:55%}.folder.wide img:nth-of-type(3){--f:63%}.folder.wide img:nth-of-type(4){--f:92%}.folder.wide img:nth-of-type(5){--f:50%} /* wide thumbnails cropped tall, centred on the face */
+.folder.wide img{top:0;width:70cqw;height:39.4cqw;margin-left:-35cqw;transform:translate(calc(var(--k)*14cqw),calc(var(--k)*var(--k)*2cqw + var(--b,-5.5cqw))) rotate(calc(var(--k)*4deg))} /* --b keeps the bottom edges behind the front flap, also when it tilts */
+.folder.wide[aria-expanded=true] img{--b:-1cqw}
 .front{position:absolute;inset:44% 0 0;border-radius:4cqw;background:linear-gradient(175deg,#ffffff24,#02112180 78%);-webkit-backdrop-filter:blur(2.6cqw) saturate(1.5);backdrop-filter:blur(2.6cqw) saturate(1.5);box-shadow:inset 0 1px 0 #ffffff70,inset 0 0 0 1px #ffffff26;transform-origin:50% 100%;transition:transform .5s cubic-bezier(.2,.8,.3,1);display:flex;flex-direction:column;justify-content:flex-end;padding:4.4cqw}
 .front .t{font-size:11.6cqw;white-space:nowrap}
 .front small{font-size:max(15px,2.5cqw);line-height:1.35;margin-top:2.6cqw;display:flex;justify-content:space-between;gap:16px;align-items:end}.front small b{color:var(--hi);white-space:nowrap}
 .folder[aria-expanded=true] .front{transform:rotateX(-24deg)}
-@media(hover:hover){.folder:hover .front{transform:rotateX(-16deg)}.folder:hover img{transform:translate(calc(var(--k)*19.4cqw),calc(var(--k)*var(--k)*1.2cqw - 5cqw)) rotate(calc(var(--k)*5.4deg))}}
+@media(hover:hover){.folder:hover .front{transform:rotateX(-16deg)}.folder:hover img{transform:translate(calc(var(--k)*19.4cqw),calc(var(--k)*var(--k)*1.2cqw - 5cqw)) rotate(calc(var(--k)*5.4deg))}.folder.wide:hover img{transform:translate(calc(var(--k)*14.5cqw),calc(var(--k)*var(--k)*2cqw + var(--b,-3cqw))) rotate(calc(var(--k)*4.6deg))}}
 .open{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--g);margin-top:calc(var(--g) - var(--head));scroll-margin-top:24px}
 .open.wide{grid-template-columns:repeat(2,minmax(0,1fr))}
 .card{position:relative;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:#0a2036;animation:up .5s cubic-bezier(.2,.8,.3,1) backwards;animation-delay:calc(var(--i)*55ms)}.wide .card{aspect-ratio:16/9}
@@ -188,7 +189,7 @@ const B=[
  ['Long form','YouTube videos and a sales video',[yt(3),wide('Sales video (VSL)','vsl-d3'),yv(['xq9Am37vegg','How To Speak SO Clearly, You Never Need Preparation',1]),yt(0),yt(6)],1]];
 const cap=s=>`<span class="s">${s[0]}</span>${s.slice(1)}`;
 const box=$('.folders');
-box.innerHTML=B.map(([n,d,l,w],b)=>{const c=l.slice(0,5),m=(c.length-1)/2;return `<button class="folder ${w?'wide':''}" style="--h:var(--heat${b+1})" aria-expanded="false" aria-label="${n}: ${d}"><span class="back"></span>${c.map((x,k)=>`<img src="${x.img}" alt="" style="--k:${k-m}">`).join('')}<span class="front"><span class="t">${cap(n)}</span><small><span>${d}</span><b>Open</b></small></span></button>`}).join('');
+box.innerHTML=B.map(([n,d,l,w],b)=>{const c=l.slice(0,w?3:5),m=(c.length-1)/2;return `<button class="folder ${w?'wide':''}" style="--h:var(--heat${b+1})" aria-expanded="false" aria-label="${n}: ${d}"><span class="back"></span>${c.map((x,k)=>`<img src="${x.img}" alt="" style="--k:${k-m}">`).join('')}<span class="front"><span class="t">${cap(n)}</span><small><span>${d}</span><b>Open</b></small></span></button>`}).join('');
 const F2=$$('.folder');let now=-1;
 const open=b=>{$('.open')?.remove();F2.forEach((f,i)=>{const o=i===b&&b!==now;f.setAttribute('aria-expanded',o);$('small b',f).textContent=o?'Close':'Open'});if(b===now){now=-1;return}now=b;
  const [n,d,l,w]=B[b],p=document.createElement('div');p.className='open'+(w?' wide':'');p.setAttribute('role','group');p.setAttribute('aria-label',n);

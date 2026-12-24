@@ -75,7 +75,7 @@ nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}nav
 /* longer pieces */
 .films{padding:var(--sec) var(--pad) 0;display:grid;grid-template-columns:minmax(0,2.35fr) minmax(0,1fr);gap:var(--g);align-items:end}
 .films h2{grid-column:1/-1;margin-bottom:calc(var(--head) - var(--g))}
-.view{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 0 0 1px #ffffff1f}.pic{position:absolute;inset:0}.pic video{position:absolute;inset:0;z-index:3}.pic .p{opacity:0;z-index:0}.pic .under{opacity:1;z-index:1}.pic .now{opacity:1;z-index:2;transition:opacity .45s}
+.view{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#000;box-shadow:0 0 0 1px #ffffff1f}.pic{position:absolute;inset:0;isolation:isolate}.pic video{position:absolute;inset:0;z-index:3}.pic .p{opacity:0;z-index:0;inset:-1px;width:calc(100% + 2px);height:calc(100% + 2px)}.view.on .pic>:not(.full){visibility:hidden}.pic .under{opacity:1;z-index:1}.pic .now{opacity:1;z-index:2;transition:opacity .45s}
 .play{position:absolute;inset:0;width:100%}.view.on .play{display:none}
 .play svg{position:absolute;left:12px;bottom:12px;width:70px;height:70px;transition:transform .2s}.play:hover svg{transform:scale(1.1)}
 .play span{position:absolute;left:92px;bottom:32px;background:#021121c7;border-radius:99px;padding:3px 12px;font-weight:700;font-size:15px;font-variant-numeric:tabular-nums}.play span:empty{display:none}
